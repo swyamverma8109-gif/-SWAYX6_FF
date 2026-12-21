@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="SWAYX6 FF Brazilian Sensi Hub - 50 sensitivity profiles for different mobile devices.">
+<title>SWAYX6 FF | Brazilian Sensi Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(135deg,#071a45,#111827,#350b18);
+ border-bottom:2px solid #168cff;
+}
+.logo{
+ font-size:38px;font-weight:900;color:#42a5ff;
+ text-shadow:0 0 18px #168cff;
+}
+.tagline{color:#ff654e;letter-spacing:3px;font-weight:bold}
+.social{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-top:16px;
+}
+.social a{
+ padding:13px 15px;border-radius:9px;
+ color:white;text-decoration:none;font-weight:bold;
+ font-size:13px;
+}
+.ig{background:#d62976}
+.yt{background:#e62117}
+nav{
+ display:flex;justify-content:center;gap:18px;
+ flex-wrap:wrap;padding:16px;
+}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.container{max-width:650px;margin:20px auto;padding:12px}
+.card{
+ background:#111a2e;border:1px solid #1767b7;
+ border-radius:16px;padding:20px;margin-bottom:18px;
+ box-shadow:0 0 18px #0066aa22;
+}
+h2{text-align:center;color:#48a9ff}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+select,input{
+ width:100%;padding:14px;border-radius:9px;
+ background:#080f20;color:white;
+ border:1px solid #398eea;font-size:15px;
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ border:0;border-radius:9px;background:#0879ed;
+ color:white;font-size:15px;font-weight:bold;
+ cursor:pointer;
+}
+.random{background:linear-gradient(90deg,#0879ed,#a51cde)}
+.sensi-row{
+ display:flex;justify-content:space-between;
+ padding:13px 8px;border-bottom:1px solid #263957;
+}
+.value{color:#52b1ff;font-weight:bold}
+.small{
+ color:#9eabc0;font-size:12px;
+ text-align:center;line-height:1.6;
+}
+.status{
+ color:#56d5ff;text-align:center;
+ font-size:13px;margin-top:12px;
+}
+footer{
+ text-align:center;color:#8da1bd;
+ padding:25px 12px;background:#050914;
+ border-top:1px solid #1767b7;
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+ <div class="logo">SWAYX6 FF</div>
+ <p class="tagline">BRAZILIAN SENSI HUB 🇧🇷</p>
+ <p>⚡ YOUR HEADSHOT JOURNEY STARTS HERE ⚡</p>
+ <div class="social">
+  <a class="ig" href="https://www.instagram.com/swayx6_ff/" target="_blank" rel="noopener">📸 FOLLOW INSTAGRAM</a>
+  <a class="yt" href="https://www.youtube.com/@swayx6_ff" target="_blank" rel="noopener">▶ SUBSCRIBE YOUTUBE</a>
+ </div>
+</header>
+
+<nav>
+ <a href="#home">HOME</a>
+ <a href="#device">DEVICE</a>
+ <a href="#sensi">GET SENSI</a>
+ <a href="#social">FOLLOW US</a>
+</nav>
+
+<main class="container">
+
+<section class="card" id="device">
+ <h2>📱 SELECT YOUR DEVICE</h2>
+
+ <label for="brand">Mobile Brand</label>
+ <select id="brand">
+  <option value="">Select Brand</option>
+  <option>Apple</option>
+  <option>ASUS</option>
+  <option>Google Pixel</option>
+  <option>Honor</option>
+  <option>Huawei</option>
+  <option>Infinix</option>
+  <option>iQOO</option>
+  <option>Lenovo</option>
+  <option>LG</option>
+  <option>Motorola</option>
+  <option>Nothing</option>
+  <option>OnePlus</option>
+  <option>OPPO</option>
+  <option>POCO</option>
+  <option>Realme</option>
+  <option>Redmi</option>
+  <option>Samsung</option>
+  <option>Sony</option>
+  <option>TECNO</option>
+  <option>Vivo</option>
+  <option>Xiaomi</option>
+  <option>ZTE</option>
+  <option>Other</option>
+ </select>
+
+ <label for="model">Mobile Model</label>
+ <input id="model" type="text" placeholder="Example: Vivo Y56 5G">
+
+ <button onclick="loadDevice()">⚡ APPLY DEVICE</button>
+ <p class="small">Select your brand and enter your exact mobile model.</p>
+</section>
+
+<section class="card" id="sensi">
+ <h2>🇧🇷 50 BRAZILIAN SENSI PROFILES</h2>
+
+ <label for="preset">Choose Your Brazilian Sensi</label>
+ <select id="preset" onchange="showSensi()"></select>
+
+ <button class="random" onclick="randomSensi()">🎲 GENERATE NEW RANDOM SENSI</button>
+
+ <div id="status" class="status"></div>
+ <div id="result"></div>
+
+ <button onclick="copySensi()">📋 COPY ALL SETTINGS</button>
+
+ <p class="small">
+  50 different Brazilian-style starting profiles.
+  Settings are suggestions, not guaranteed device calibrations.
+ </p>
+</section>
+
+<section class="card">
+ <h2>⚡ SWAYX6 CUSTOM SENSI</h2>
+ <p class="small">Your saved custom sensitivity settings</p>
+ <div id="customResult"></div>
+ <button onclick="copyCustom()">📋 COPY CUSTOM SENSI</button>
+</section>
+
+<section class="card" id="social">
+ <h2>🚀 JOIN SWAYX6 FF COMMUNITY</h2>
+ <p class="small">Follow and subscribe for more Free Fire content!</p>
+ <div class="social">
+  <a class="ig" href="https://www.instagram.com/swayx6_ff/" target="_blank" rel="noopener">📸 FOLLOW INSTAGRAM</a>
+  <a class="yt" href="https://www.youtube.com/@swayx6_ff" target="_blank" rel="noopener">▶ SUBSCRIBE YOUTUBE</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="logo" style="font-size:26px">SWAYX6 FF</div>
+ <p>BRAZILIAN SENSI HUB 🇧🇷</p>
+ <p>© 2026 SWAYX6 FF</p>
+</footer>
+
+<script>
+const settingNames=[
+ "General","Red Dot","2X Scope",
+ "4X Scope","Sniper Scope","Free Look"
+];
+
+const customSensi=[186,188,150,175,105,49];
+
+const brand=document.getElementById("brand");
+const model=document.getElementById("model");
+const preset=document.getElementById("preset");
+
+let profiles=[];
+let currentDevice="";
+let previousIndex=-1;
+let usedProfiles=[];
+
+function deviceKey(){
+ return (brand.value||"No Brand")+" "+
+        (model.value.trim()||"No Model");
+}
+
+function hashDevice(value){
+ let hash=0;
+ for(let i=0;i<value.length;i++){
+  hash=(hash*31+value.charCodeAt(i))%997;
+ }
+ return hash;
+}
+
+// Create 50 distinct profiles for the selected device
+function makeProfiles(){
+ const key=deviceKey();
+ const seed=hashDevice(key);
+
+ profiles=[];
+
+ for(let i=0;i<50;i++){
+  const n=i+1;
+  const values=[
+   160+((i*7+seed)%41),
+   150+((i*11+seed*2)%51),
+   130+((i*13+seed*3)%61),
+   120+((i*17+seed*4)%71),
+   70+((i*19+seed*5)%81),
+   35+((i*23+seed*6)%66)
+  ];
+
+  profiles.push({
+   name:"🇧🇷 Brazilian Sensi "+String(n).padStart(2,"0"),
+   values:values
+  });
+ }
+
+ usedProfiles=[];
+ previousIndex=-1;
+
+ preset.innerHTML="";
+ profiles.forEach((profile,index)=>{
+  const option=document.createElement("option");
+  option.value=index;
+  option.textContent=profile.name;
+  preset.appendChild(option);
+ });
+
+ preset.value="0";
+ showSensi();
+ document.getElementById("status").textContent=
+  "50 profiles ready for "+key;
+}
+
+function loadDevice(){
+ if(!brand.value){
+  alert("Please select your mobile brand.");
+  return;
+ }
+ if(!model.value.trim()){
+  alert("Please enter your mobile model.");
+  return;
+ }
+ currentDevice=deviceKey();
+ makeProfiles();
+ document.getElementById("sensi").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function showSensi(){
+ if(!profiles.length)return;
+ const index=Number(preset.value);
+ const profile=profiles[index];
+ if(!profile)return;
+
+ let html='<h3 style="text-align:center;color:#ff795f">'+
+  profile.name+'</h3>';
+
+ settingNames.forEach((name,i)=>{
+  html+=`<div class="sensi-row">
+   <span>${name}</span>
+   <span class="value">${profile.values[i]}</span>
+  </div>`;
+ });
+
+ document.getElementById("result").innerHTML=html;
+ document.getElementById("status").textContent=
+  "Device: "+(currentDevice||"Select your device");
+}
+
+function randomSensi(){
+ if(!brand.value||!model.value.trim()){
+  alert("First select your brand and enter your mobile model.");
+  document.getElementById("device").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ if(currentDevice!==deviceKey()){
+  currentDevice=deviceKey();
+  makeProfiles();
+ }
+
+ if(usedProfiles.length===50){
+  usedProfiles=[];
+  previousIndex=-1;
+  alert("All 50 profiles completed! Starting a new round.");
+ }
+
+ let available=[];
+ for(let i=0;i<50;i++){
+  if(!usedProfiles.includes(i))available.push(i);
+ }
+
+ const chosen=available[Math.floor(Math.random()*available.length)];
+ usedProfiles.push(chosen);
+ previousIndex=chosen;
+ preset.value=String(chosen);
+ showSensi();
+
+ document.getElementById("status").textContent=
+  "New profile "+(usedProfiles.length)+"/50 generated for "+currentDevice;
+}
+
+function formatSettings(title,values){
+ let text="SWAYX6 FF\n"+title+"\n";
+ text+="Device: "+(currentDevice||deviceKey())+"\n";
+ settingNames.forEach((name,i)=>{
+  text+=name+": "+values[i]+"\n";
+ });
+ return text;
+}
+
+async function copyText(text){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;
+   document.body.appendChild(area);
+   area.select();
+   document.execCommand("copy");
+   area.remove();
+  }
+  alert("Settings copied successfully!");
+ }catch(error){
+  alert("Copy failed. Please try again.");
+ }
+}
+
+function copySensi(){
+ if(!profiles.length)return;
+ const profile=profiles[Number(preset.value)];
+ copyText(formatSettings(profile.name,profile.values));
+}
+
+function copyCustom(){
+ copyText(formatSettings("SWAYX6 Custom Sensi",customSensi));
+}
+
+function renderCustom(){
+ let html="";
+ settingNames.forEach((name,i)=>{
+  html+=`<div class="sensi-row">
+   <span>${name}</span>
+   <span class="value">${customSensi[i]}</span>
+  </div>`;
+ });
+ document.getElementById("customResult").innerHTML=html;
+}
+
+brand.addEventListener("change",()=>{
+ currentDevice="";
+ document.getElementById("status").textContent=
+  "Enter your model and press APPLY DEVICE.";
+});
+
+model.addEventListener("input",()=>{
+ currentDevice="";
+});
+
+renderCustom();
+makeProfiles();
+</script>
+
+</body>
+</html>
