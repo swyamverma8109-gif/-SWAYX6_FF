@@ -2,388 +2,271 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b18">
-<meta name="description" content="SWAYX6 FF Brazilian Sensi Hub - 50 sensitivity profiles for different mobile devices.">
-<title>SWAYX6 FF | Brazilian Sensi Hub</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020812">
+<title>SWAYX6 FF | Premium Sensi Hub</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#070b18;color:white;
- font-family:Arial,sans-serif;
+body{margin:0;background:#020812;color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font:inherit}
+.wrap{width:94%;max-width:1180px;margin:auto}
+header{background:#020914;border-bottom:1px solid #168dce;position:sticky;top:0;z-index:10}
+nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;font-style:italic;text-shadow:0 0 12px #19cfff}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:#62dcff}
+nav a{font-weight:bold}
+nav a:hover{color:#20cfff}
+.hero{margin:18px auto;min-height:450px;border:1px solid #168dce;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 82% 40%,#0875c9 0%,#07365d 24%,transparent 53%),linear-gradient(110deg,#020812,#061a30);box-shadow:0 0 25px #008cff55;position:relative}
+.hero:after{content:"⚡";position:absolute;right:7%;top:15%;font-size:clamp(100px,20vw,240px);color:#5bdcff;text-shadow:0 0 25px #008cff;opacity:.65}
+.hero-copy{position:relative;z-index:1;width:62%;padding:35px 28px}
+.game{font-size:38px;font-weight:1000;font-style:italic}
+.game span{color:#ffd34d}
+h1{font-size:clamp(44px,7vw,76px);font-style:italic;margin:12px 0;text-shadow:0 0 18px #168fff}
+.tag{color:#61ddff;letter-spacing:3px;font-weight:bold;margin:15px 0}
+.vip{display:inline-block;border:1px solid #ffd34d;border-radius:30px;padding:9px 18px;color:#ffe68b;font-weight:bold}
+.checks{padding-left:5px;list-style:none;line-height:1.9}
+.checks li:before{content:"✓";color:#20cfff;font-size:21px;font-weight:bold;margin-right:10px}
+.btn{display:inline-block;border:1px solid #20cfff;border-radius:10px;padding:13px 18px;background:linear-gradient(120deg,#07558c,#06172d);color:white;font-weight:bold;box-shadow:0 0 13px #00aaff66;margin:5px}
+.gold{border-color:#ffd34d;background:linear-gradient(120deg,#735000,#211600);color:#fff0b1;box-shadow:0 0 15px #ffca3d77}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px auto 30px}
+.feature,.device{border:1px solid #245b83;border-radius:14px;background:linear-gradient(145deg,#0b2744,#04101e);padding:17px;box-shadow:inset 0 0 18px #087dff17}
+.feature{text-align:center}
+.feature i{font-style:normal;display:block;color:#20cfff;font-size:31px;text-shadow:0 0 12px #20cfff}
+.feature b{display:block;margin:7px}
+.feature small,.device p{color:#b8d5e9}
+.title{text-align:center;margin:30px 0 20px}
+.title span{color:#ffd34d}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.filter{background:#061426;color:white;border:1px solid #1d5279;border-radius:10px;padding:11px 15px}
+.filter.active{background:#087dff;box-shadow:0 0 14px #00baff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.device{min-height:150px}
+.device h3{margin-top:0}
+.device p{font-size:14px}
+.device .btn{padding:9px 13px;font-size:13px}
+.premium{margin:30px 0;padding:25px;border:1px solid #ffd34d;border-radius:17px;background:linear-gradient(100deg,#302300,#080e19 65%);box-shadow:0 0 20px #ffbf2c44}
+.premium h2{color:#ffdb67;font-size:40px;font-style:italic;margin:0 0 8px}
+.perks span{display:inline-block;border:1px solid #69572b;border-radius:22px;padding:8px 12px;margin:3px;font-size:13px}
+.chest{float:right;font-size:75px}
+footer{border-top:1px solid #167eb5;margin-top:32px;padding:25px 0;background:#020711}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.social{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.social a{background:#07182a;border:1px solid #1b5277;border-radius:10px;padding:10px;color:#70ddff}
+.note{font-size:13px;color:#b9d2e5;line-height:1.5}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(7px);padding:15px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.box{width:min(430px,100%);max-height:95vh;overflow:auto;text-align:center;background:linear-gradient(145deg,#0b2540,#030b17);border:1px solid #20cfff;border-radius:17px;padding:22px;box-shadow:0 0 30px #009dff66;position:relative}
+.close{position:absolute;right:12px;top:8px;background:none;border:0;color:white;font-size:28px}
+.price{font-size:30px;color:#ffd34d;font-weight:bold}
+.qr{width:260px;max-width:90%;height:auto;background:white;padding:8px;border-radius:8px;margin:12px auto;display:block}
+@media(max-width:760px){
+nav{justify-content:center;padding:12px 0;gap:15px}
+nav a{font-size:14px}
+.hero{min-height:520px;background:radial-gradient(ellipse at 70% 20%,#07518c,transparent 50%),linear-gradient(180deg,#020914,#061a30)}
+.hero:after{right:8%;top:5%;font-size:150px}
+.hero-copy{width:100%;padding:235px 18px 20px}
+.features{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}
 }
-header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(135deg,#071a45,#111827,#350b18);
- border-bottom:2px solid #168cff;
-}
-.logo{
- font-size:38px;font-weight:900;color:#42a5ff;
- text-shadow:0 0 18px #168cff;
-}
-.tagline{color:#ff654e;letter-spacing:3px;font-weight:bold}
-.social{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;margin-top:16px;
-}
-.social a{
- padding:13px 15px;border-radius:9px;
- color:white;text-decoration:none;font-weight:bold;
- font-size:13px;
-}
-.ig{background:#d62976}
-.yt{background:#e62117}
-nav{
- display:flex;justify-content:center;gap:18px;
- flex-wrap:wrap;padding:16px;
-}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
-.container{max-width:650px;margin:20px auto;padding:12px}
-.card{
- background:#111a2e;border:1px solid #1767b7;
- border-radius:16px;padding:20px;margin-bottom:18px;
- box-shadow:0 0 18px #0066aa22;
-}
-h2{text-align:center;color:#48a9ff}
-label{display:block;margin:14px 0 7px;font-weight:bold}
-select,input{
- width:100%;padding:14px;border-radius:9px;
- background:#080f20;color:white;
- border:1px solid #398eea;font-size:15px;
-}
-button{
- width:100%;padding:14px;margin-top:12px;
- border:0;border-radius:9px;background:#0879ed;
- color:white;font-size:15px;font-weight:bold;
- cursor:pointer;
-}
-.random{background:linear-gradient(90deg,#0879ed,#a51cde)}
-.sensi-row{
- display:flex;justify-content:space-between;
- padding:13px 8px;border-bottom:1px solid #263957;
-}
-.value{color:#52b1ff;font-weight:bold}
-.small{
- color:#9eabc0;font-size:12px;
- text-align:center;line-height:1.6;
-}
-.status{
- color:#56d5ff;text-align:center;
- font-size:13px;margin-top:12px;
-}
-footer{
- text-align:center;color:#8da1bd;
- padding:25px 12px;background:#050914;
- border-top:1px solid #1767b7;
+@media(max-width:430px){
+.cards{grid-template-columns:1fr}
+.hero-copy{padding-top:225px}
+.hero h1{font-size:48px}
 }
 </style>
 </head>
-
 <body>
-
-<header id="home">
- <div class="logo">SWAYX6 FF</div>
- <p class="tagline">BRAZILIAN SENSI HUB 🇧🇷</p>
- <p>⚡ YOUR HEADSHOT JOURNEY STARTS HERE ⚡</p>
- <div class="social">
-  <a class="ig" href="https://www.instagram.com/swayx6_ff/" target="_blank" rel="noopener">📸 FOLLOW INSTAGRAM</a>
-  <a class="yt" href="https://www.youtube.com/@swayx6_ff" target="_blank" rel="noopener">▶ SUBSCRIBE YOUTUBE</a>
- </div>
+<header>
+<div class="wrap">
+<nav>
+<a href="#home" class="logo">♛ SWAYX6 FF<small>PREMIUM SENSI HUB</small></a>
+<a href="#home">⌂ Home</a>
+<a href="#sensi">Sensi</a>
+<a href="#premium">👑 Premium</a>
+<a href="#tools">🎮 Tools</a>
+<a href="#social">♙ Profile</a>
+</nav>
+</div>
 </header>
 
-<nav>
- <a href="#home">HOME</a>
- <a href="#device">DEVICE</a>
- <a href="#sensi">GET SENSI</a>
- <a href="#social">FOLLOW US</a>
-</nav>
-
-<main class="container">
-
-<section class="card" id="device">
- <h2>📱 SELECT YOUR DEVICE</h2>
-
- <label for="brand">Mobile Brand</label>
- <select id="brand">
-  <option value="">Select Brand</option>
-  <option>Apple</option>
-  <option>ASUS</option>
-  <option>Google Pixel</option>
-  <option>Honor</option>
-  <option>Huawei</option>
-  <option>Infinix</option>
-  <option>iQOO</option>
-  <option>Lenovo</option>
-  <option>LG</option>
-  <option>Motorola</option>
-  <option>Nothing</option>
-  <option>OnePlus</option>
-  <option>OPPO</option>
-  <option>POCO</option>
-  <option>Realme</option>
-  <option>Redmi</option>
-  <option>Samsung</option>
-  <option>Sony</option>
-  <option>TECNO</option>
-  <option>Vivo</option>
-  <option>Xiaomi</option>
-  <option>ZTE</option>
-  <option>Other</option>
- </select>
-
- <label for="model">Mobile Model</label>
- <input id="model" type="text" placeholder="Example: Vivo Y56 5G">
-
- <button onclick="loadDevice()">⚡ APPLY DEVICE</button>
- <p class="small">Select your brand and enter your exact mobile model.</p>
+<main class="wrap" id="home">
+<section class="hero">
+<div class="hero-copy">
+<div class="game">FREE FI<span>⚡</span>RE</div>
+<h1>SENSI HUB</h1>
+<div class="tag">BRAZILIAN • PRO • DEVICE WISE</div>
+<div class="vip">♛ PREMIUM SENSI</div>
+<ul class="checks">
+<li>Headshot-focused profiles</li>
+<li>Device-wise sensitivity</li>
+<li>All device categories</li>
+<li>Regular profile updates</li>
+</ul>
+<a class="btn" href="#sensi">⇩ Get Free Sensi</a>
+<button class="btn gold" onclick="openPay()">♛ Buy Premium</button>
+</div>
 </section>
 
-<section class="card" id="sensi">
- <h2>🇧🇷 50 BRAZILIAN SENSI PROFILES</h2>
-
- <label for="preset">Choose Your Brazilian Sensi</label>
- <select id="preset" onchange="showSensi()"></select>
-
- <button class="random" onclick="randomSensi()">🎲 GENERATE NEW RANDOM SENSI</button>
-
- <div id="status" class="status"></div>
- <div id="result"></div>
-
- <button onclick="copySensi()">📋 COPY ALL SETTINGS</button>
-
- <p class="small">
-  50 different Brazilian-style starting profiles.
-  Settings are suggestions, not guaranteed device calibrations.
- </p>
+<section class="features" id="tools">
+<div class="feature"><i>◎</i><b>Best Sensi</b><small>For Headshot</small></div>
+<div class="feature"><i>▯</i><b>Device Wise</b><small>All Brands</small></div>
+<div class="feature"><i>ϟ</i><b>Brazilian Sensi</b><small>Pro Players</small></div>
+<div class="feature"><i>⟳</i><b>Always Updated</b><small>New & Working</small></div>
 </section>
 
-<section class="card">
- <h2>⚡ SWAYX6 CUSTOM SENSI</h2>
- <p class="small">Your saved custom sensitivity settings</p>
- <div id="customResult"></div>
- <button onclick="copyCustom()">📋 COPY CUSTOM SENSI</button>
+<h2 class="title" id="sensi"><span>♛</span> CHOOSE YOUR SENSITIVITY</h2>
+<div class="filters">
+<button class="filter active" data-filter="all">▦ All Devices</button>
+<button class="filter" data-filter="low">▯ Low End</button>
+<button class="filter" data-filter="mid">▯ Mid End</button>
+<button class="filter" data-filter="high">▯ High End</button>
+<button class="filter" data-filter="brazil">🇧🇷 Brazilian</button>
+</div>
+
+<section class="cards">
+<article class="device" data-tags="all brazil mid">
+<h3>Brazilian Sensi 🔥</h3><p>For Smooth + Headshot</p>
+<button class="btn" onclick="profile('Brazilian Sensi')">View Sensi →</button>
+</article>
+<article class="device" data-tags="all high">
+<h3>iPhone Sensi 🍎</h3><p>iOS Players</p>
+<button class="btn" onclick="profile('iPhone Sensi')">View Sensi →</button>
+</article>
+<article class="device" data-tags="all low mid">
+<h3>Vivo Sensi</h3><p>Vivo Devices</p>
+<button class="btn" onclick="profile('Vivo Sensi')">View Sensi →</button>
+</article>
+<article class="device" data-tags="all low mid high">
+<h3>Samsung Sensi</h3><p>For Samsung Devices</p>
+<button class="btn" onclick="profile('Samsung Sensi')">View Sensi →</button>
+</article>
+<article class="device" data-tags="all low mid high">
+<h3>Realme Sensi</h3><p>For Realme Users</p>
+<button class="btn" onclick="profile('Realme Sensi')">View Sensi →</button>
+</article>
+<article class="device" data-tags="all low mid high">
+<h3>All Device Sensi</h3><p>Universal Profile</p>
+<button class="btn" onclick="profile('All Device Sensi')">View Sensi →</button>
+</article>
 </section>
 
-<section class="card" id="social">
- <h2>🚀 JOIN SWAYX6 FF COMMUNITY</h2>
- <p class="small">Follow and subscribe for more Free Fire content!</p>
- <div class="social">
-  <a class="ig" href="https://www.instagram.com/swayx6_ff/" target="_blank" rel="noopener">📸 FOLLOW INSTAGRAM</a>
-  <a class="yt" href="https://www.youtube.com/@swayx6_ff" target="_blank" rel="noopener">▶ SUBSCRIBE YOUTUBE</a>
- </div>
+<section class="premium" id="premium">
+<div class="chest">🎁</div>
+<h2>♛ GO PREMIUM</h2>
+<p>Unlock Exclusive Pro Sensi, VIP Settings & Early Updates</p>
+<div class="perks">
+<span>◇ 50+ Pro Sensi</span>
+<span>🚀 Faster Updates</span>
+<span>☆ VIP Support</span>
+</div>
+<button class="btn gold" onclick="openPay()">♛ Buy Premium Now</button>
 </section>
-
 </main>
 
-<footer>
- <div class="logo" style="font-size:26px">SWAYX6 FF</div>
- <p>BRAZILIAN SENSI HUB 🇧🇷</p>
- <p>© 2026 SWAYX6 FF</p>
+<footer id="social">
+<div class="wrap foot">
+<div class="logo">♛ SWAYX6 FF<small>PREMIUM SENSI HUB</small></div>
+<div><b>Follow Us</b>
+<div class="social">
+<a href="https://www.youtube.com/results?search_query=SWAYX6+FF" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+<a href="https://www.instagram.com/swayx6_ff/" target="_blank" rel="noopener noreferrer">◎ Instagram</a>
+<a href="https://wa.me/918962497435" target="_blank" rel="noopener noreferrer">◉ WhatsApp</a>
+</div>
+</div>
+<div><b>Payment Methods</b><p class="note">UPI • Google Pay • PhonePe</p></div>
+</div>
 </footer>
 
+<div class="modal" id="payModal" aria-hidden="true">
+<div class="box" role="dialog" aria-modal="true" aria-labelledby="payTitle" tabindex="-1">
+<button class="close" aria-label="Close payment dialog" onclick="closeModal('payModal')">×</button>
+<h2 id="payTitle">♛ BUY PREMIUM SENSI</h2>
+<div class="price">₹99</div>
+<p class="note">Scan your PhonePe QR code to pay.</p>
+<img class="qr" alt="PhonePe UPI QR code" src="data:image/png;base64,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">
+<p class="note">After payment, send the screenshot on WhatsApp. Order confirmation happens only after checking the transaction.</p>
+<a class="btn" href="https://wa.me/918962497435?text=Hello%20SWAYX6%20FF%2C%20I%20have%20paid%20for%20Premium%20Sensi.%20Please%20verify%20my%20payment." target="_blank" rel="noopener noreferrer">Send Payment Screenshot on WhatsApp</a>
+</div>
+</div>
+
+<div class="modal" id="profileModal" aria-hidden="true">
+<div class="box" role="dialog" aria-modal="true" aria-labelledby="profileName" tabindex="-1">
+<button class="close" aria-label="Close profile dialog" onclick="closeModal('profileModal')">×</button>
+<h2 id="profileName">Sensi Profile</h2>
+<p class="note">Add your tested sensitivity values to this profile before sharing it with buyers.</p>
+<button class="btn" onclick="closeModal('profileModal')">Close</button>
+</div>
+</div>
+
 <script>
-const settingNames=[
- "General","Red Dot","2X Scope",
- "4X Scope","Sniper Scope","Free Look"
-];
-
-const customSensi=[186,188,150,175,105,49];
-
-const brand=document.getElementById("brand");
-const model=document.getElementById("model");
-const preset=document.getElementById("preset");
-
-let profiles=[];
-let currentDevice="";
-let previousIndex=-1;
-let usedProfiles=[];
-
-function deviceKey(){
- return (brand.value||"No Brand")+" "+
-        (model.value.trim()||"No Model");
-}
-
-function hashDevice(value){
- let hash=0;
- for(let i=0;i<value.length;i++){
-  hash=(hash*31+value.charCodeAt(i))%997;
- }
- return hash;
-}
-
-// Create 50 distinct profiles for the selected device
-function makeProfiles(){
- const key=deviceKey();
- const seed=hashDevice(key);
-
- profiles=[];
-
- for(let i=0;i<50;i++){
-  const n=i+1;
-  const values=[
-   160+((i*7+seed)%41),
-   150+((i*11+seed*2)%51),
-   130+((i*13+seed*3)%61),
-   120+((i*17+seed*4)%71),
-   70+((i*19+seed*5)%81),
-   35+((i*23+seed*6)%66)
-  ];
-
-  profiles.push({
-   name:"🇧🇷 Brazilian Sensi "+String(n).padStart(2,"0"),
-   values:values
+document.querySelectorAll('.filter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    const filter=button.dataset.filter;
+    document.querySelectorAll('.device').forEach(card=>{
+      card.style.display=card.dataset.tags.split(' ').includes(filter)?'block':'none';
+    });
   });
- }
+});
 
- usedProfiles=[];
- previousIndex=-1;
-
- preset.innerHTML="";
- profiles.forEach((profile,index)=>{
-  const option=document.createElement("option");
-  option.value=index;
-  option.textContent=profile.name;
-  preset.appendChild(option);
- });
-
- preset.value="0";
- showSensi();
- document.getElementById("status").textContent=
-  "50 profiles ready for "+key;
+function openModal(id){
+  const modal=document.getElementById(id);
+  modal.returnFocus=document.activeElement;
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  modal.querySelector('.close').focus();
 }
 
-function loadDevice(){
- if(!brand.value){
-  alert("Please select your mobile brand.");
-  return;
- }
- if(!model.value.trim()){
-  alert("Please enter your mobile model.");
-  return;
- }
- currentDevice=deviceKey();
- makeProfiles();
- document.getElementById("sensi").scrollIntoView({
-  behavior:"smooth"
- });
+function openPay(){
+  openModal('payModal');
 }
 
-function showSensi(){
- if(!profiles.length)return;
- const index=Number(preset.value);
- const profile=profiles[index];
- if(!profile)return;
-
- let html='<h3 style="text-align:center;color:#ff795f">'+
-  profile.name+'</h3>';
-
- settingNames.forEach((name,i)=>{
-  html+=`<div class="sensi-row">
-   <span>${name}</span>
-   <span class="value">${profile.values[i]}</span>
-  </div>`;
- });
-
- document.getElementById("result").innerHTML=html;
- document.getElementById("status").textContent=
-  "Device: "+(currentDevice||"Select your device");
+function profile(name){
+  document.getElementById('profileName').textContent=name;
+  openModal('profileModal');
 }
 
-function randomSensi(){
- if(!brand.value||!model.value.trim()){
-  alert("First select your brand and enter your mobile model.");
-  document.getElementById("device").scrollIntoView({behavior:"smooth"});
-  return;
- }
-
- if(currentDevice!==deviceKey()){
-  currentDevice=deviceKey();
-  makeProfiles();
- }
-
- if(usedProfiles.length===50){
-  usedProfiles=[];
-  previousIndex=-1;
-  alert("All 50 profiles completed! Starting a new round.");
- }
-
- let available=[];
- for(let i=0;i<50;i++){
-  if(!usedProfiles.includes(i))available.push(i);
- }
-
- const chosen=available[Math.floor(Math.random()*available.length)];
- usedProfiles.push(chosen);
- previousIndex=chosen;
- preset.value=String(chosen);
- showSensi();
-
- document.getElementById("status").textContent=
-  "New profile "+(usedProfiles.length)+"/50 generated for "+currentDevice;
-}
-
-function formatSettings(title,values){
- let text="SWAYX6 FF\n"+title+"\n";
- text+="Device: "+(currentDevice||deviceKey())+"\n";
- settingNames.forEach((name,i)=>{
-  text+=name+": "+values[i]+"\n";
- });
- return text;
-}
-
-async function copyText(text){
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(text);
-  }else{
-   const area=document.createElement("textarea");
-   area.value=text;
-   document.body.appendChild(area);
-   area.select();
-   document.execCommand("copy");
-   area.remove();
+function closeModal(id){
+  const modal=document.getElementById(id);
+  if(!modal.classList.contains('show'))return;
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden','true');
+  if(modal.returnFocus instanceof HTMLElement&&modal.returnFocus.isConnected){
+    modal.returnFocus.focus();
   }
-  alert("Settings copied successfully!");
- }catch(error){
-  alert("Copy failed. Please try again.");
- }
 }
 
-function copySensi(){
- if(!profiles.length)return;
- const profile=profiles[Number(preset.value)];
- copyText(formatSettings(profile.name,profile.values));
-}
-
-function copyCustom(){
- copyText(formatSettings("SWAYX6 Custom Sensi",customSensi));
-}
-
-function renderCustom(){
- let html="";
- settingNames.forEach((name,i)=>{
-  html+=`<div class="sensi-row">
-   <span>${name}</span>
-   <span class="value">${customSensi[i]}</span>
-  </div>`;
- });
- document.getElementById("customResult").innerHTML=html;
-}
-
-brand.addEventListener("change",()=>{
- currentDevice="";
- document.getElementById("status").textContent=
-  "Enter your model and press APPLY DEVICE.";
+document.querySelectorAll('.modal').forEach(modal=>{
+  modal.addEventListener('click',event=>{
+    if(event.target===modal)closeModal(modal.id);
+  });
 });
 
-model.addEventListener("input",()=>{
- currentDevice="";
+document.addEventListener('keydown',event=>{
+  const modal=document.querySelector('.modal.show');
+  if(!modal)return;
+  if(event.key==='Escape'){
+    closeModal(modal.id);
+    return;
+  }
+  if(event.key!=='Tab')return;
+  const focusable=modal.querySelectorAll(
+    'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+  );
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+  if(!first){
+    event.preventDefault();
+  }else if(event.shiftKey&&document.activeElement===first){
+    event.preventDefault();
+    last.focus();
+  }else if(!event.shiftKey&&document.activeElement===last){
+    event.preventDefault();
+    first.focus();
+  }
 });
-
-renderCustom();
-makeProfiles();
 </script>
-
 </body>
 </html>
